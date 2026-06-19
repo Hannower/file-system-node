@@ -108,12 +108,53 @@ function excluirPasta(nomePasta) {
     });
 }
 
-// Chamas as funções
 
-// criarArquivo();
-// lerArquivo();
-// adicionarConteudo(); 
-// excluirArquivo();
-// listarArquivos();
-// criarPasta("Pasta 4");
-excluirPasta("Pasta 1");
+
+const nomeArquivoGrande = "arquivo_grande.txt";
+const linhas = 1000000;
+
+function criarArquivoGrande() {
+    const writeStream = fs.createWriteStream(nomeArquivoGrande);
+
+    for (let i = 1; i <= linhas; i++) {
+        writeStream.write(`Linha ${i}\n`);
+    }
+}
+
+function lerArquivoSincrono() {
+    console.log("\n1. Iniciando leitura do arquivo SÍNCRONO");
+
+    try {
+        const dados = fs.readFileSync(nomeArquivoGrande, "utf-8");
+
+        // Mostra os primeiros 1.000 caracteres
+        console.log("\n2. Conteúdo do arquivo SÍNCRONO:\n", dados.slice(0, 1000));
+    
+    } catch(erro) {
+        console.log("Erro ao ler o contéudo da pasta: ", erro);
+    }
+
+    console.log("\n3. Final da leitura SÍNCRONA");
+}
+
+function lerArquivoAssincrono() {
+    console.log("\n1. Iniciando leitura do arquivo ASSÍNCRONO");
+
+    fs.readFile(nomeArquivoGrande, "utf-8", (erro, dados) => {
+        if (erro) {
+            console.log("Erro ao ler o arquivo", erro);
+            return;
+        }
+
+        // Mostra os primeiros 1.000 caracteres
+        console.log("\n2. Conteúdo do arquivo ASSÍNCRONO:\n", dados.slice(0, 1000));
+    });
+
+    console.log("\n3. Final da leitura ASSÍNCRONA");
+}
+
+
+// criarArquivoGrande();
+// lerArquivoSincrono();
+lerArquivoAssincrono();
+
