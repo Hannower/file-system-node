@@ -15,7 +15,7 @@ function criarArquivo() {
             return; // Early return (retorno antecipado)
         }
 
-        console.log("Arquivo criado com sucesso!")
+        console.log("Arquivo criado com sucesso!");
     } )
 }
 
@@ -32,7 +32,88 @@ function lerArquivo() {
     });
 }
 
+// Função que adiciona dados ao arquivo
+
+function adicionarConteudo() {
+    fs.appendFile(nomeArquivo, "\nConteudo adicionado!", erro => {
+        if (erro) {
+            console.log('Erro ao adicionar conteúdo no arquivo', erro);
+            return;
+        }
+
+        console.log("Conteúdo adicionado com sucesso!")
+    })
+}
+
+// Função que remove o arquivo
+
+function excluirArquivo() {
+    fs.unlink(nomeArquivo, erro => {
+        if (erro) {
+            console.log("Erro ao deletar o arquivo: ", erro);
+            return;
+        }
+
+        console.log("Arquivo deletado com sucesso");
+    });
+}
+
+// Função que cria pastas
+
+function criarPasta(nomePasta) {
+    fs.mkdir(nomePasta, (erro) => {
+        if (erro) {
+            console.log("Erro ao criar a pasta: ", erro);
+            return;
+        }
+
+        console.log("Pasta criada com sucesso")
+    });
+}
+
+// Função que lista os diretórios
+
+function listarArquivos() {
+    fs.readdir('.', (erro, arquivos) => {
+        if (erro) {
+            console.log('Erro ao ler o diretório: ', erro);
+            return;
+        }
+        console.log('Conteúdo do diretório: ', arquivos);
+    })
+}
+
+// Função para ler conteúdo de uma pasta específica:
+
+function lerPasta(nomePasta) {
+    fs.readdir(nomePasta, (erro, arquivos) => {
+        if (erro) {
+            console.log("Erro ao ler o diretório: ", erro);
+            return;
+        }
+        console.log("Conteúdo da pasta: ", arquivos);
+    })
+}
+
+// Função que exclui diretórios
+
+function excluirPasta(nomePasta) {
+    fs.rm(nomePasta, {recursive: true}, erro => {
+        if (erro) {
+            console.log("Erro ao excluir diretório: ", erro);
+            return;
+        }
+
+        console.log("Diretório excluído com sucesso!");
+    });
+}
+
 // Chamas as funções
 
 // criarArquivo();
-lerArquivo();
+// lerArquivo();
+// adicionarConteudo(); 
+// excluirArquivo();
+// listarArquivos();
+// criarPasta("Pasta 4");
+excluirPasta("Pasta 1");
